@@ -58,7 +58,7 @@ form.addEventListener("submit", async (event) => {
 		]);
 	}
 	const frame = scramjet.createFrame();
-	frame.frame.id = "sj-frame";
+	frame.frame.id = "sj-frame"; window.sjFrame = frame; document.body.classList.add("browsing");
 	document.body.appendChild(frame.frame);
 	frame.go(url);
 });

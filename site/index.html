@@ -7,13 +7,61 @@
 <link rel="icon" href="favicon.ico" />
 <script src="/scram/scramjet.all.js"></script>
 <script src="/baremux/index.js"></script>
-<link rel="stylesheet" href="index.css" />
 <script src="register-sw.js" defer></script>
 <script src="search.js" defer></script>
 <script src="index.js" defer></script>
+<style>
+:root{--amber:#ffb454;--ember:#ff6a1a;--ice:#8fd3ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#101a2b 0,#05060a 60%);color:#e8edf5;font-family:"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}
+.nav,.hero,footer{position:relative;z-index:1}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.brand{letter-spacing:.5em;font-size:.8rem;color:var(--amber)}
+.nav a{color:#9fb3c8;text-decoration:none;margin-left:22px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.nav a:hover{color:var(--ice)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.hole{position:relative;width:min(50vw,230px);aspect-ratio:1;margin-bottom:10px}
+.disk{position:absolute;left:-35%;right:-35%;top:38%;bottom:38%;border-radius:50%;background:conic-gradient(#fff1c9,var(--amber),var(--ember),#3a1200,var(--amber),#fff1c9);filter:blur(7px);animation:pulse 4s ease-in-out infinite}
+.core{position:absolute;inset:18%;border-radius:50%;background:#000;box-shadow:0 0 40px 6px rgba(255,150,50,.55),0 -18px 40px rgba(255,200,120,.35)}
+.core::after{content:"";position:absolute;inset:-16%;border-radius:50%;border-top:3px solid rgba(255,205,130,.85);filter:blur(2px)}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+h1{margin:6px 0 0 .45em;font-weight:200;font-size:clamp(2.2rem,8vw,3.8rem);letter-spacing:.45em}
+.tag{margin:10px 0 24px;color:#8aa0b8;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase}
+#sj-form{width:min(92vw,560px)}
+#sj-address{width:100%;padding:16px 22px;border-radius:999px;border:1px solid rgba(143,211,255,.3);background:rgba(10,18,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:16px;outline:none;transition:.25s}
+#sj-address:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,180,84,.15),0 0 30px rgba(255,140,40,.25)}
+#sj-address::placeholder{color:#6f849b}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:min(92vw,560px);margin-top:24px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;border:1px solid rgba(143,211,255,.2);background:rgba(10,18,32,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#cfe3f5;cursor:pointer;transition:.2s;font-family:inherit}
+.app span{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,180,84,.55);color:var(--amber);font-size:1.1rem;font-weight:300;box-shadow:0 0 14px rgba(255,140,40,.2),inset 0 0 10px rgba(255,140,40,.12)}
+.app small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#8aa0b8}
+.app:hover,.app:active{border-color:var(--amber);box-shadow:0 0 20px rgba(255,140,40,.25);transform:translateY(-2px)}
+#sj-error{margin:18px 0 0;min-height:1em;color:#ff8a7a}
+#sj-error-code{max-width:92vw;white-space:pre-wrap;font-size:.75rem;color:#9fb3c8}
+footer{text-align:center;padding:18px;font-size:.7rem;letter-spacing:.25em;color:#52657a;text-transform:uppercase}
+.tb{display:none;position:fixed;top:0;left:0;right:0;height:52px;z-index:60;align-items:center;gap:6px;padding:0 10px;background:rgba(5,8,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(143,211,255,.2)}
+body.browsing .tb{display:flex}
+body.browsing{overflow:hidden}
+.tb button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(143,211,255,.25);background:transparent;color:var(--ice);font-size:1.2rem;cursor:pointer}
+.tb button:active{background:rgba(255,180,84,.2)}
+#nx-form{flex:1}
+#nx-address{width:100%;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(143,211,255,.3);background:rgba(10,18,32,.7);color:#fff;font-size:16px;outline:none}
+#nx-address:focus{border-color:var(--amber)}
+#sj-frame{position:fixed;left:0;top:52px;width:100%;height:calc(100% - 52px);border:0;z-index:50;background:#000}
+@media(max-width:480px){.apps{grid-template-columns:repeat(4,1fr);gap:10px}.app small{font-size:.55rem}}
+</style>
 </head>
 <body>
 <canvas id="stars"></canvas>
+<div class="tb" id="nx-bar">
+  <button type="button" id="nx-home" title="Home">&#8962;</button>
+  <button type="button" id="nx-back" title="Back">&#8249;</button>
+  <button type="button" id="nx-fwd" title="Forward">&#8250;</button>
+  <button type="button" id="nx-reload" title="Reload">&#8635;</button>
+  <form id="nx-form"><input id="nx-address" type="text" placeholder="Search or enter address" autocomplete="off" autocapitalize="off" spellcheck="false" /></form>
+</div>
 <header class="nav">
   <span class="brand">NEXUS</span>
   <nav><a href="games.html">Games</a><a href="credits.html">Credits</a></nav>
@@ -26,15 +74,62 @@
     <input id="sj-search-engine" value="https://duckduckgo.com/?q=%s" type="hidden" />
     <input id="sj-address" type="text" placeholder="Enter a destination or search" autocomplete="off" autocapitalize="off" spellcheck="false" />
   </form>
+  <div class="apps" id="nx-apps"></div>
   <p id="sj-error"></p>
   <pre id="sj-error-code"></pre>
 </main>
 <footer>Nexus &middot; Powered by Scramjet</footer>
 <script>
-(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let s=[];
-function r(){c.width=innerWidth;c.height=innerHeight;s=Array.from({length:Math.min(220,innerWidth*innerHeight/6000|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()+.2,t:Math.random()*6.28}))}
-function d(){x.clearRect(0,0,c.width,c.height);for(const p of s){p.t+=.02;p.y+=p.z*.15;if(p.y>c.height)p.y=0;x.globalAlpha=.4+.6*Math.abs(Math.sin(p.t));x.fillStyle='#fff';x.fillRect(p.x,p.y,p.z*1.4,p.z*1.4)}requestAnimationFrame(d)}
-addEventListener('resize',r);r();d()})();
+/* App shortcuts: add a line to change them */
+(()=>{
+const APPS=[["YouTube","https://www.youtube.com"],["TikTok","https://www.tiktok.com"],["Reddit","https://www.reddit.com"],["Discord","https://discord.com/app"],["Spotify","https://open.spotify.com"],["Twitch","https://www.twitch.tv"],["Wikipedia","https://www.wikipedia.org"],["DuckDuckGo","https://duckduckgo.com"]];
+const box=document.getElementById('nx-apps');
+APPS.forEach(([n,u])=>{const b=document.createElement('button');b.type='button';b.className='app';b.innerHTML='<span>'+n[0]+'</span><small>'+n+'</small>';
+b.onclick=()=>{document.getElementById('sj-address').value=u;document.getElementById('sj-form').requestSubmit()};box.appendChild(b)});
+})();
+/* Browsing bar */
+(()=>{
+const inp=document.getElementById('nx-address');
+const act=a=>{const f=window.sjFrame;if(!f)return;
+try{if(typeof f[a]==='function'){f[a]();return}}catch(e){}
+try{const w=f.frame.contentWindow;if(a==='back')w.history.back();else if(a==='forward')w.history.forward();else w.location.reload()}catch(e){}};
+document.getElementById('nx-home').onclick=()=>location.reload();
+document.getElementById('nx-back').onclick=()=>act('back');
+document.getElementById('nx-fwd').onclick=()=>act('forward');
+document.getElementById('nx-reload').onclick=()=>act('reload');
+document.getElementById('nx-form').addEventListener('submit',e=>{e.preventDefault();const f=window.sjFrame;if(!f)return;f.go(search(inp.value,document.getElementById('sj-search-engine').value));inp.blur()});
+setInterval(()=>{const f=window.sjFrame;if(f&&f.url&&document.activeElement!==inp){try{inp.value=String(f.url.href||f.url)}catch(e){}}},800);
+})();
+/* Interactive constellations */
+(()=>{
+const c=document.getElementById('stars');const x=c.getContext('2d');
+const dpr=Math.min(devicePixelRatio||1,2);const R=170,LINK=115;
+let W,H,P=[],m={x:-999,y:-999,on:false};
+function mk(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.3+.4,t:Math.random()*6.28,near:false}}
+function init(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);P=Array.from({length:Math.min(130,Math.floor(W*H/9000))},mk)}
+function step(){
+requestAnimationFrame(step);
+if(document.hidden||document.body.classList.contains('browsing'))return;
+x.clearRect(0,0,W,H);const near=[];
+for(const p of P){p.t+=.03;p.x+=p.vx;p.y+=p.vy;
+if(p.x<0)p.x=W;else if(p.x>W)p.x=0;if(p.y<0)p.y=H;else if(p.y>H)p.y=0;
+const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);p.near=m.on&&d<R;
+if(p.near){const f=(1-d/R)*.02;p.x+=dx*f;p.y+=dy*f;near.push(p)}}
+x.lineWidth=.8;
+for(let i=0;i<near.length;i++){const a=near[i],da=Math.hypot(m.x-a.x,m.y-a.y);
+x.strokeStyle='rgba(255,180,84,'+((1-da/R)*.55)+')';x.beginPath();x.moveTo(m.x,m.y);x.lineTo(a.x,a.y);x.stroke();
+for(let j=i+1;j<near.length;j++){const b=near[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<LINK){x.strokeStyle='rgba(143,211,255,'+((1-d/LINK)*.6)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+for(const p of P){x.globalAlpha=p.near?1:.35+.5*Math.abs(Math.sin(p.t));x.fillStyle=p.near?'#ffe1b0':'#ffffff';x.beginPath();x.arc(p.x,p.y,p.near?p.r+1:p.r,0,6.283);x.fill()}
+if(m.on){x.globalAlpha=.5;x.fillStyle='#ffb454';x.beginPath();x.arc(m.x,m.y,2.5,0,6.283);x.fill()}
+x.globalAlpha=1}
+const set=e=>{m.x=e.clientX;m.y=e.clientY;m.on=true};
+addEventListener('pointermove',set,{passive:true});
+addEventListener('pointerdown',e=>{set(e);for(let i=0;i<6;i++){const p=mk();p.x=e.clientX;p.y=e.clientY;p.vx=(Math.random()-.5);p.vy=(Math.random()-.5);P.push(p)}if(P.length>240)P.splice(0,P.length-240)},{passive:true});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(()=>{m.on=false},900)});
+document.addEventListener('mouseleave',()=>{m.on=false});
+addEventListener('resize',init);init();step();
+})();
 </script>
 </body>
 </html>
