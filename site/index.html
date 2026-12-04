@@ -52,6 +52,7 @@ body.browsing{overflow:hidden}
 #sj-frame{position:fixed;left:0;top:52px;width:100%;height:calc(100% - 52px);border:0;z-index:50;background:#000}
 @media(max-width:480px){.apps{grid-template-columns:repeat(4,1fr);gap:10px}.app small{font-size:.55rem}}
 </style>
+<link rel="stylesheet" href="nexus.css" />
 </head>
 <body>
 <canvas id="stars"></canvas>
@@ -131,5 +132,6 @@ document.addEventListener('mouseleave',()=>{m.on=false});
 addEventListener('resize',init);init();step();
 })();
 </script>
+<script src="nexus.js" defer></script>
 </body>
 </html>
