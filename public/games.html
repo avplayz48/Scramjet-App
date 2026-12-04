@@ -1,0 +1,38 @@
+<body>
+<canvas id="stars"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html">NEXUS</a>
+  <nav><a href="index.html">Home</a></nav>
+</header>
+<main class="wrap">
+  <h1>GAMES</h1>
+  <p class="tag">Mission console</p>
+  <input id="q" type="text" placeholder="Search games" autocomplete="off" />
+  <div class="grid" id="grid"></div>
+</main>
+<div id="player">
+  <div class="pbar"><span id="ptitle"></span><button id="pclose" type="button">Close</button></div>
+  <iframe id="pframe" allow="fullscreen; gamepad; autoplay"></iframe>
+</div>
+<script src="gamelist.js"></script>
+<script>
+const grid=document.getElementById('grid'),q=document.getElementById('q');
+const player=document.getElementById('player'),pframe=document.getElementById('pframe'),ptitle=document.getElementById('ptitle');
+function draw(){
+  grid.innerHTML='';
+  GAMES.filter(g=>g[0].toLowerCase().includes(q.value.toLowerCase())).forEach(([n,u,t])=>{
+    const b=document.createElement('button');b.type='button';b.className='card';
+    b.innerHTML='<span>'+n[0]+'</span><b>'+n+'</b><small>'+(t||'')+'</small>';
+    b.onclick=()=>{ptitle.textContent=n;pframe.src=u;player.classList.add('open')};
+    grid.appendChild(b);
+  });
+}
+document.getElementById('pclose').onclick=()=>{player.classList.remove('open');pframe.src='about:blank'};
+q.addEventListener('input',draw);draw();
+(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let s=[];
+function r(){c.width=innerWidth;c.height=innerHeight;s=Array.from({length:120},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()+.2,t:Math.random()*6.28}))}
+function d(){x.clearRect(0,0,c.width,c.height);for(const p of s){p.t+=.02;p.y+=p.z*.12;if(p.y>c.height)p.y=0;x.globalAlpha=.4+.6*Math.abs(Math.sin(p.t));x.fillStyle='#fff';x.fillRect(p.x,p.y,p.z*1.4,p.z*1.4)}requestAnimationFrame(d)}
+addEventListener('resize',r);r();d()})();
+</script>
+</body>
+</html>
